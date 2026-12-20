@@ -190,8 +190,8 @@
           <div class="kicker">Связаться с нами</div>
           <h2>Расскажите, что хотите изменить</h2>
           <p class="sub">Оставьте контакты и кратко опишите задачу. Мы свяжемся с вами, уточним детали и подскажем следующий шаг.</p>
-          <p style="margin-top:24px"><strong>Телефон:</strong> <a href="tel:+78000000000">8 (800) 000-00-00</a><br><strong>Город:</strong> Нижний Новгород</p>
-          <p class="small">Внимание: контакты на этом демонстрационном сайте вымышлены. Перед публикацией замените их на данные реального исполнителя.</p>
+         <p style="margin-top:24px"><strong>Телефон:</strong> <a href="tel:+79965647891">+7 (996) 564-78-91</a><br><strong>Город:</strong> Нижний Новгород</p>
+         
         </div>
         <form class="contact-box" id="leadForm">
           <h3 style="margin:0 0 5px">Заявка на консультацию</h3>
@@ -214,15 +214,16 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('leadForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      const data = new FormData(this);
-      const subject = encodeURIComponent('Заявка с сайта РемДом (демо)');
-      const body = encodeURIComponent(
-        'Имя: ' + data.get('name') + '\\nТелефон: ' + data.get('tel') +
-        '\\nУслуга: ' + data.get('service') + '\\nКомментарий: ' + data.get('message')
-      );
-      // Замените demo@example.com на реальную почту владельца сайта.
-      window.location.href = 'mailto:demo@example.com?subject=' + subject + '&body=' + body;
-    });
+ const data = new FormData(this);
+const subject = 'Новая заявка с сайта РемДом';
+const body = 
+  'Имя: ' + data.get('name') + '\n' +
+  'Телефон: ' + data.get('tel') + '\n' +
+  'Услуга: ' + data.get('service') + '\n' +
+  'Комментарий: ' + data.get('message');
+
+window.location.href = 'mailto:amanysev194@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
   </script>
 </body>
 </html>
