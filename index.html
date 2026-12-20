@@ -211,19 +211,47 @@
   <footer><div class="wrap"><span>© <span id="year"></span> РемДом. Демонстрационный проект.</span><span>Сайт разработан для портфолио веб-студии.</span></div></footer>
   <div class="mobile-cta"><a class="btn" href="#contacts">Оставить заявку</a></div>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('leadForm').addEventListener('submit', function(e) {
-      e.preventDefault();
- const data = new FormData(this);
-const subject = 'Новая заявка с сайта РемДом';
-const body = 
-  'Имя: ' + data.get('name') + '\n' +
-  'Телефон: ' + data.get('tel') + '\n' +
-  'Услуга: ' + data.get('service') + '\n' +
-  'Комментарий: ' + data.get('message');
 
-window.location.href = 'mailto:amanysev194@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('leadForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const data = new FormData(this);
+
+  const request = {
+    name: data.get('name'),
+    tel: data.get('tel'),
+    service: data.get('service'),
+    message: data.get('message')
+  };
+
+  const button = this.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Отправляем заявку...';
+
+  try {
+    await fetch('https://script.google.com/macros/s/AKfycbwCc18bYAcbiPP5DxzhRKi11mMu2yJ_h5Dg2Awueyi5FrBt-h5ZwWJ7y41MpBP69wQ6VA/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(request)
+    });
+
+    alert('Заявка отправлена! Мы скоро свяжемся с вами.');
+    this.reset();
+
+  } catch (error) {
+    alert('Не удалось отправить заявку. Попробуйте позвонить нам.');
+  }
+
+  button.disabled = false;
+  button.textContent = 'Отправить заявку';
 });
-  </script>
+</script>
 </body>
 </html>
+
