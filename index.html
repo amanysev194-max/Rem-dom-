@@ -241,7 +241,11 @@ document.getElementById('leadForm').addEventListener('submit', async function(e)
       body: JSON.stringify(request)
     });
 
-   alert('Спасибо за заявку! Мы получили ваше обращение. Скоро свяжемся с вами по указанному телефону.');
+const notice = document.createElement('div');
+notice.textContent = '✓ Спасибо! Ваша заявка принята. Скоро мы свяжемся с вами.';
+notice.style.cssText = 'background:#e8f7ed;color:#176b38;padding:18px;border-radius:12px;margin-top:16px;font-weight:600;text-align:center;';
+this.appendChild(notice);
+setTimeout(() => notice.remove(), 7000);
     this.reset();
 
   } catch (error) {
