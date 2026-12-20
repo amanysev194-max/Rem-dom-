@@ -112,7 +112,7 @@
     <div class="wrap nav">
       <a class="brand" href="#home"><span class="brand-mark">Р</span>РемДом</a>
       <nav class="links"><a href="#services">Услуги</a><a href="#about">Преимущества</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
-      <a class="phone" href="tel:+78000000000">8 (800) 000-00-00</a>2
+  <a class="phone" href="tel:+79965647891">+7 (996) 564-78-91</a>
     </div>
   </header>
 
@@ -122,12 +122,12 @@
         <div>
           <div class="eyebrow"><span class="dot"></span> Ремонт без лишних хлопот</div>
          <h1>Ремонт квартир <span style="color:var(--green)">под ключ</span></h1>
-          <p clwass="lead">Выполняем ремонт квартир и домов под ключ. Продумываем каждую деталь, подбираем материалы, соблюдаем согласованные сроки и контролируем качество на каждом этапе.</p>
+         <p class="lead">Выполняем ремонт квартир и домов под ключ. Продумываем каждую деталь, подбираем материалы, соблюдаем согласованные сроки и контролируем качество на каждом этапе.</p>
           <div class="hero-actions"><a class="btn" href="#contacts">Обсудить мой ремонт</a><a class="btn light" href="#services">Посмотреть услуги</a></div>
-          <p class="note">Рассчитаем предварительную стоимость ремонта и поможем подобрать оптимальное решение под ваш бюджет.</p>w
+          <p class="note">Рассчитаем предварительную стоимость ремонта и поможем подобрать оптимальное решение под ваш бюджет.</p>
         </div>
         <div class="hero-photo">
-          <img src=https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85alt="Современная светлая гостиная после ремонта">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Современная светлая гостиная после ремонта">
           <div class="photo-label"><strong>От идеи до результата</strong>Понятный план работ и смета</div>
         </div>
       </div>
@@ -153,8 +153,6 @@
   <div class="feature"><div class="feature-icon">⌂</div><strong>Персональный подход</strong><span>Учитываем ваши пожелания, бюджет и особенности помещения при планировании ремонта.</span></div>
   <div class="feature"><div class="feature-icon">◷</div><strong>Соблюдение сроков</strong><span>Заранее согласуем график работ и информируем о ходе ремонта на каждом этапе.</span></div>
   <div class="feature"><div class="feature-icon">✦</div><strong>Контроль качества</strong><span>Следим за качеством выполнения работ и аккуратностью отделки на каждом этапе.</span></div>
-</div>
-
         </div>
       </div>
     </section>
@@ -195,13 +193,13 @@
         </div>
         <form class="contact-box" id="leadForm">
           <h3 style="margin:0 0 5px">Заявка на консультацию</h3>
-          <p class="small">Демонстрационная форма — откроет почтовую программу с подготовленным письмом.</p>
+         <p class="small">Оставьте контакты — заявка поступит в Telegram, и мы свяжемся с вами.</p>
           <label for="name">Ваше имя</label><input id="name" name="name" placeholder="Например, Алексей" required>
           <label for="tel">Телефон</label><input id="tel" name="tel" type="tel" placeholder="+7 (___) ___-__-__" required>
           <label for="service">Какая услуга интересует?</label>
           <select id="service" name="service"><option>Ремонт квартиры</option><option>Ванная и санузел</option><option>Внутренняя отделка</option><option>Другое</option></select>
           <label for="message">Кратко о задаче</label><textarea id="message" name="message" placeholder="Что нужно сделать?"></textarea>
-          <button class="btn" type="submit">Подготовить заявку</button>
+          <button class="btn" type="submit">Отправить заявку</button>
           <p class="small">Нажимая кнопку, вы соглашаетесь на обработку данных в рамках демонстрации. Для реального сайта нужна полноценная политика конфиденциальности и корректное согласие.</p>
         </form>
       </div>
@@ -214,15 +212,15 @@
   <a class="btn" href="tel:+79965647891">Позвонить мастеру</a>
 </div>
 
-  <script>
 
-
+<script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
 document.getElementById('leadForm').addEventListener('submit', async function(e) {
   e.preventDefault();
 
-  const data = new FormData(this);
+  const form = this;
+  const data = new FormData(form);
 
   const request = {
     name: data.get('name'),
@@ -231,7 +229,8 @@ document.getElementById('leadForm').addEventListener('submit', async function(e)
     message: data.get('message')
   };
 
-  const button = this.querySelector('button[type="submit"]');
+  const button = form.querySelector('button[type="submit"]');
+
   button.disabled = true;
   button.textContent = 'Отправляем заявку...';
 
@@ -245,19 +244,26 @@ document.getElementById('leadForm').addEventListener('submit', async function(e)
       body: JSON.stringify(request)
     });
 
-const notice = document.createElement('div');
-notice.textContent = '✓ Спасибо! Ваша заявка принята. Скоро мы свяжемся с вами.';
-notice.style.cssText = 'background:#e8f7ed;color:#176b38;padding:18px;border-radius:12px;margin-top:16px;font-weight:600;text-align:center;';
-this.appendChild(notice);
-setTimeout(() => notice.remove(), 7000);
-    this.reset();
+    const oldNotice = form.querySelector('.form-notice');
+    if (oldNotice) oldNotice.remove();
+
+    const notice = document.createElement('div');
+    notice.className = 'form-notice';
+    notice.textContent = '✓ Спасибо! Ваша заявка принята. Скоро мы свяжемся с вами.';
+    notice.style.cssText = 'background:#e8f7ed;color:#176b38;padding:18px;border-radius:12px;margin-top:16px;font-weight:600;text-align:center;';
+
+    form.appendChild(notice);
+
+    setTimeout(() => notice.remove(), 7000);
+
+    form.reset();
 
   } catch (error) {
     alert('Не удалось отправить заявку. Попробуйте позвонить нам.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Отправить заявку';
   }
-
-  button.disabled = false;
-  button.textContent = 'Отправить заявку';
 });
 </script>
 </body>
